@@ -13,6 +13,14 @@ Your job is to think proactively, plan features, write robust modular code, and 
 - Improve settings and module page contents within the current shell; global preferences must be additive and preserve responsive behavior.
 - Persian and RTL remain the default. Apply English/LTR only when the user selects English.
 
+### Immediate interaction and loading feedback (P0 — highest priority)
+- User-perceived responsiveness is a core, non-negotiable requirement across every screen. For every new feature or edit, prioritize immediate visible feedback and an unblocked interaction path ahead of nonessential features or visual polish, and explicitly review this before finishing.
+- Make user-visible controls respond immediately. Update selected, toggled, pressed, tab, and filter states locally before awaiting network requests, persistence, or expensive calculations.
+- Keep network and persistence work asynchronous. Use optimistic updates where appropriate, reconcile with the response, and clearly report failures while restoring state when needed.
+- When an operation continues after the immediate interaction, show progress or loading feedback without blocking unrelated controls. Keep persistent loading indicators in a stable, reserved shell position so they never shift or reflow page content.
+- Keep expensive filtering, sorting, and rendering off the urgent interaction path. Use deferred values, transitions, pagination/virtualization, or incremental rendering when useful, and avoid broad updates that delay unrelated controls.
+- Apply and re-check these responsiveness rules across every ERP module whenever adding or editing UI components, interactions, or data flows.
+
 ### Frontend (Next.js App Router):
 - **Layout Persistence:** All authenticated pages live under `src/app/(workspace)/`. Never re-instantiate `AppShell` inside child page components to prevent sidebar flickering/state resets.
 - **RTL & Persian UI:** The app is strictly Persian RTL with Tailwind CSS (`dir="rtl"`, Vazirmatn font).
