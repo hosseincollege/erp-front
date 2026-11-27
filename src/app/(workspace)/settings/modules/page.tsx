@@ -206,7 +206,6 @@ function navigationOptionIcon(href: string): LucideIcon {
 }
 
 function navigationModuleIcon(id: NavigationModuleId): LucideIcon {
-  if (id === 'rahcom') return MapPinned;
   if (id === 'settings') return Settings;
   return BriefcaseBusiness;
 }

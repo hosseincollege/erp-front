@@ -74,6 +74,18 @@ Whenever assigned a task:
 - Keep this frontend environment, API configuration, deployment settings, and integrations specific to ERP.
 - The user will move project folders. Do not move or rename directories.
 
+## Runtime and Windows server deployment
+
+- Keep three runtime modes distinct: local development, Vercel, and the user's Windows server. Never change local or Vercel ports just to configure the Windows server.
+- ERP local development uses the frontend on port `3005` and the API on port `3006`.
+- ERP Windows server mode uses the frontend on `3105` and the API on `3106`. Build the frontend with `npm run build:server` and run it with `npm run start:server`; run the backend with `npm run start:server` after its normal production build. Server frontend output belongs in `.next-server` so it does not overlap the local `.next` output.
+- The ERP domain mapping is `bina-pardazesh.ir` and `www.bina-pardazesh.ir` to the ERP frontend, and `api.bina-pardazesh.ir` to the ERP API. The server frontend build must use `https://api.bina-pardazesh.ir` as its public API base URL. Keep ERP API configuration and database resources separate from Rahyar.
+- Caddy is the selected Windows reverse proxy. The shared Caddyfile is `C:\projects\rahyar\Caddyfile`; it routes ERP hosts to `127.0.0.1:3105` and `127.0.0.1:3106`. Backend and frontend server listeners must stay on loopback; expose only Caddy's public HTTP/HTTPS ports.
+- The modem forwards TCP `80` and `443` once to this computer at `192.168.1.170`; those rules serve both products because Caddy routes by hostname. Keep DNS A records for the root, `www`, and `api` hostnames pointed at the static public IP. Reserve `192.168.1.170` in the modem's DHCP settings so the LAN address stays stable. Do not add separate router forwarding rules for each domain or expose application ports `3105`–`3116` to the internet.
+- The existing WireGuard rule is separate: UDP `51820` to `192.168.1.170`. Preserve it when adjusting web forwarding.
+- Caddy owns ports `80` and `443` for the current server setup. Do not run IIS on those ports at the same time; IIS is only a future alternative if the user asks to switch.
+- In PowerShell, use `npm.cmd` if the `npm` script shim is blocked by execution policy. Do not place secrets in this guide; keep database credentials and JWT secrets in ignored environment files.
+
 ## Shared Rahyar and ERP administration UI
 
 - For shared administration experiences, especially Settings, module display management, TopHeader, and shell controls, inspect both Rahyar and ERP when changing either one and implement the compatible improvement in both products.
