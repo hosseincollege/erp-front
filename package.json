@@ -5,9 +5,9 @@
   "scripts": {
     "dev": "start http://localhost:3005 && next dev --webpack -p 3005",
     "build": "next build",
-    "build:server": "set \"NEXT_DIST_DIR=.next-server\" && set \"NEXT_PUBLIC_API_BASE_URL=https://api.bina-pardazesh.ir\" && next build",
+    "build:server": "set \"NEXT_DIST_DIR=.next-server\" && set \"NEXT_PUBLIC_API_BASE_URL=https://api.bina-pardazesh.ir\" && set \"INTERNAL_API_URL=http://127.0.0.1:3106\" && next build",
     "start": "next start -p 3005",
-    "start:server": "set \"NEXT_DIST_DIR=.next-server\" && next start -p 3105 -H 127.0.0.1",
+    "start:server": "set \"NEXT_DIST_DIR=.next-server\" && set \"INTERNAL_API_URL=http://127.0.0.1:3106\" && next start -p 3105 -H 127.0.0.1",
     "lint": "eslint"
   },
   "dependencies": {
